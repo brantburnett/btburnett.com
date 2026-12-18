@@ -37,6 +37,11 @@ author:
 
 # Build settings
 markdown: kramdown
+sass:
+  # Hide Dart Sass deprecation warnings from the theme's stylesheets.
+  # Requires jekyll-sass-converter >= 3.1.0.
+  quiet_deps: true
+  silence_deprecations: ['import']
 plugins:
   - jekyll-feed
   - jekyll-sitemap
