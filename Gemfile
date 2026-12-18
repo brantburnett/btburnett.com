@@ -9,6 +9,9 @@ gem "jekyll", "~> 4.4"
 
 gem "minimal-mistakes-jekyll", "~> 4.28"
 
+# Required by liquid 4.x; no longer a default gem as of Ruby 3.4
+gem "bigdecimal"
+
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.17"
   gem "jekyll-archives", "~> 2.3"
