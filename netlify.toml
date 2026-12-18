@@ -6,3 +6,5 @@
 
 [build.environment]
   JEKYLL_ENV = "production"
+  # Netlify extensions (e.g. content-security-policy) need a current Node LTS.
+  NODE_VERSION = "24"
