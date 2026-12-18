@@ -1,0 +1,8 @@
+# Netlify build settings. These take precedence over the values in the Netlify UI.
+# Ruby version is read from .ruby-version.
+[build]
+  command = "bundle exec jekyll build"
+  publish = "_site"
+
+[build.environment]
+  JEKYLL_ENV = "production"
