@@ -9,6 +9,9 @@ gem "jekyll", "~> 4.4"
 
 gem "minimal-mistakes-jekyll", "~> 4.28"
 
+# Silences the Faraday retry-middleware notice printed by jekyll-gist's octokit dependency
+gem "faraday-retry"
+
 # Required by liquid 4.x; no longer a default gem as of Ruby 3.4
 gem "bigdecimal"
 
