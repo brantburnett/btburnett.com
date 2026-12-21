@@ -1,0 +1,48 @@
+{% if site.comments.disqus.shortname %}
+  {%- comment -%}
+    Overrides the theme's disqus.html. Disqus sets third-party cookies, so it loads only after the
+    visitor accepts in the consent banner, or clicks "Load comments" for this page.
+  {%- endcomment -%}
+  <script>
+    var disqus_config = function () {
+      this.page.url = "{{ page.url | absolute_url }}";
+      this.page.identifier = "{{ page.id }}";
+    };
+    (function () {
+      var loaded = false;
+      var thread = document.getElementById('disqus_thread');
+
+      function loadDisqus() {
+        if (loaded) { return; }
+        loaded = true;
+        if (thread) { thread.innerHTML = ''; }
+        var d = document, s = d.createElement('script');
+        s.src = 'https://{{ site.comments.disqus.shortname }}.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+      }
+
+      if (window.siteConsent && window.siteConsent.get() === 'granted') {
+        loadDisqus();
+        return;
+      }
+
+      if (thread) {
+        thread.innerHTML =
+          '<div class="comments-consent">' +
+          '<p>Comments are provided by Disqus, which sets third-party cookies. ' +
+          'See the <a href="{{ "/privacy/" | relative_url }}">privacy policy</a>.</p>' +
+          '<button type="button" class="btn btn--primary" id="disqus-load">Load comments</button>' +
+          '</div>';
+        document.getElementById('disqus-load').addEventListener('click', loadDisqus);
+      }
+
+      if (window.siteConsent) {
+        window.siteConsent.onChange(function (choice) {
+          if (choice === 'granted') { loadDisqus(); }
+        });
+      }
+    })();
+  </script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+{% endif %}
