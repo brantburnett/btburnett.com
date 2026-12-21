@@ -60,6 +60,10 @@ locale: en-US
 paginate: 5
 atom_feed:
   path: /feed
+analytics:
+  provider: google-gtag
+  google:
+    tracking_id: G-R6QWVPQRFQ
 comments:
   provider: disqus
   disqus:
