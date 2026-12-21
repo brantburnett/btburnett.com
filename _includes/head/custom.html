@@ -13,3 +13,53 @@
 {% if page.summary %}
 <meta name="og:description" content="{{ page.summary }}">
 {% endif %}
+<!-- Consent state shared by analytics, comments, and the consent banner -->
+<script>
+  (function () {
+    var KEY = 'site-consent.v1';
+    var listeners = [];
+    function read() {
+      try { return JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { return null; }
+    }
+    // Remove Google Analytics cookies (_ga, _ga_*) when consent is withdrawn.
+    function clearAnalyticsCookies() {
+      var parts = window.location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < parts.length - 1; i++) { domains.push('; domain=.' + parts.slice(i).join('.')); }
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          domains.forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+    }
+    window.siteConsent = {
+      // Returns 'granted', 'denied', or null when the visitor has not chosen.
+      get: function () {
+        var c = read();
+        return c && (c.choice === 'granted' || c.choice === 'denied') ? c.choice : null;
+      },
+      set: function (choice) {
+        try { window.localStorage.setItem(KEY, JSON.stringify({ choice: choice, ts: Date.now() })); } catch (e) {}
+        if (choice === 'denied') { clearAnalyticsCookies(); }
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', { analytics_storage: choice });
+        }
+        for (var i = 0; i < listeners.length; i++) { listeners[i](choice); }
+      },
+      onChange: function (fn) { listeners.push(fn); }
+    };
+  })();
+</script>
+<style>
+  .consent-banner { position: fixed; left: 1em; right: 1em; bottom: 1em; z-index: 1000; max-width: 42em; margin: 0 auto;
+    padding: 1em 1.25em; background: #313641; color: #eaeaea; border: 1px solid #51555d; border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); font-size: 0.8em; }
+  .consent-banner[hidden] { display: none; }
+  .consent-banner p { margin: 0 0 0.75em; }
+  .consent-banner__actions { display: flex; flex-wrap: wrap; gap: 0.5em; }
+  .consent-banner__actions .btn { margin: 0; }
+  .comments-consent { font-size: 0.8em; }
+</style>

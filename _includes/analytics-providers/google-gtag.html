@@ -1,0 +1,36 @@
+<!-- Google Analytics (GA4) with Google Consent Mode v2.
+     Overrides the theme's google-gtag.html so consent defaults are set before gtag.js loads. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // EEA (EU + Iceland, Liechtenstein, Norway), United Kingdom, and Switzerland:
+  // nothing is stored until the visitor accepts.
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+             'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+
+  // Everywhere else: analytics on by default. The site has no ads, so ad signals stay denied everywhere.
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+
+  // Apply a choice the visitor already made on an earlier visit.
+  if (window.siteConsent && window.siteConsent.get()) {
+    gtag('consent', 'update', { analytics_storage: window.siteConsent.get() });
+  }
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', '{{ site.analytics.google.tracking_id }}');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>

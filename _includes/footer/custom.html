@@ -1,0 +1,45 @@
+<!-- start custom footer snippets -->
+<div class="page__footer-copyright">
+  <a href="{{ '/privacy/' | relative_url }}">Privacy</a> &middot;
+  <a href="#" data-consent-open>Cookie settings</a>
+</div>
+
+<div class="consent-banner" id="consent-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>
+    This site uses Google Analytics to understand how it is used, and Disqus for comments.
+    Both set cookies. You can change your choice at any time from "Cookie settings" in the footer.
+    See the <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.
+  </p>
+  <div class="consent-banner__actions">
+    <button type="button" class="btn btn--primary" data-consent-choice="granted">Accept</button>
+    <button type="button" class="btn btn--inverse" data-consent-choice="denied">Decline</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var banner = document.getElementById('consent-banner');
+    if (!banner || !window.siteConsent) { return; }
+    // Move out of the theme footer so footer styles (opacity, colors) don't apply.
+    document.body.appendChild(banner);
+
+    function show() { banner.hidden = false; }
+    function hide() { banner.hidden = true; }
+
+    var buttons = banner.querySelectorAll('[data-consent-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (e) {
+        window.siteConsent.set(e.currentTarget.getAttribute('data-consent-choice'));
+        hide();
+      });
+    }
+
+    var openers = document.querySelectorAll('[data-consent-open]');
+    for (var j = 0; j < openers.length; j++) {
+      openers[j].addEventListener('click', function (e) { e.preventDefault(); show(); });
+    }
+
+    if (window.siteConsent.get() === null) { show(); }
+  })();
+</script>
+<!-- end custom footer snippets -->
