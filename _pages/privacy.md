@@ -30,7 +30,10 @@ See the [Disqus privacy policy](https://help.disqus.com/en/articles/1717103-disq
 ## Your choice
 
 Your consent choice is stored in your browser's local storage so the banner does not reappear on every page.
-It is not sent anywhere.
+The stored value stays in your browser, but Google Analytics receives the resulting consent state
+(granted or denied) with its measurement requests. If you withdraw consent, this site deletes its
+Google Analytics cookies and stops loading Disqus. Cookies Disqus has already set on its own domain
+can be removed in your browser settings.
 
 <button type="button" class="btn btn--primary" data-consent-open>Change cookie settings</button>
 

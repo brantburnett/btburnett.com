@@ -22,6 +22,17 @@
         (d.head || d.body).appendChild(s);
       }
 
+      if (window.siteConsent) {
+        window.siteConsent.onChange(function (choice) {
+          if (choice === 'granted') {
+            loadDisqus();
+          } else if (loaded) {
+            // Consent withdrawn after the embed loaded: reload so Disqus is no longer running on this page.
+            window.location.reload();
+          }
+        });
+      }
+
       if (window.siteConsent && window.siteConsent.get() === 'granted') {
         loadDisqus();
         return;
@@ -35,12 +46,6 @@
           '<button type="button" class="btn btn--primary" id="disqus-load">Load comments</button>' +
           '</div>';
         document.getElementById('disqus-load').addEventListener('click', loadDisqus);
-      }
-
-      if (window.siteConsent) {
-        window.siteConsent.onChange(function (choice) {
-          if (choice === 'granted') { loadDisqus(); }
-        });
       }
     })();
   </script>
